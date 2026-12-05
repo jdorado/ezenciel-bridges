@@ -7,8 +7,7 @@ not argv, so large message payloads do not hit the OS argument-length limit.
 
 Design constraints:
 - One generating subprocess call per request. The only retry is on a quota or credential
-  rejection (HTTP 429/401/403) that happens before any output: the next Claude account,
-  then (level requests only) the Codex route.
+  rejection (HTTP 429/401/403) that happens before any output: the next Claude account.
 - A named model selects one CLI; no model selects a level's routes. Validate effort and pass
   native output schemas.
 """
@@ -58,11 +57,11 @@ _MODELS = {
 }
 # Callers that send no model (or "auto") pick a level; the bridge owns the models.
 # Routes are tried in order; a route moves on only when every account of its
-# provider is out of quota or rejected.
+# provider is out of quota or rejected. Levels are Claude-only: no Codex fallback.
 _LEVEL_ROUTES = {
-    "low": (("claude-sonnet-5-5", "low"), ("gpt-6.2-sol", "low")),
-    "medium": (("claude-sonnet-5-5", "medium"), ("gpt-6.2-sol", "medium")),
-    "high": (("claude-opus-5-5", "high"), ("gpt-6.2-sol", "high")),
+    "low": (("claude-sonnet-5-5", "low"),),
+    "medium": (("claude-sonnet-5-5", "medium"),),
+    "high": (("claude-opus-5-5", "high"),),
 }
 _CLAUDE_LIMIT_STATUSES = frozenset({401, 403, 429})
 _CLAUDE_ACCOUNT_COOLDOWN_SECONDS = 1800

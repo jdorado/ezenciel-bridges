@@ -319,11 +319,11 @@ class TestModelContract(unittest.TestCase):
 
     def test_level_selects_models_and_effort_without_a_model(self):
         self.assertEqual(app._requested_routes({}),
-                         [('claude-sonnet-5-5', 'claude', 'medium'), ('gpt-6.2-sol', 'codex', 'medium')])
+                         [('claude-sonnet-5-5', 'claude', 'medium')])
         self.assertEqual(app._requested_routes({'model': 'auto', 'reasoning_effort': 'low'}),
-                         [('claude-sonnet-5-5', 'claude', 'low'), ('gpt-6.2-sol', 'codex', 'low')])
+                         [('claude-sonnet-5-5', 'claude', 'low')])
         self.assertEqual(app._requested_routes({'reasoning_effort': 'high'}),
-                         [('claude-opus-5-5', 'claude', 'high'), ('gpt-6.2-sol', 'codex', 'high')])
+                         [('claude-opus-5-5', 'claude', 'high')])
         self.assertEqual(app._requested_routes({'model': 'gpt-6.1-sol'}), [('gpt-6.1-sol', 'codex', 'medium')])
 
     def test_level_requests_reject_unlisted_levels_and_providers(self):

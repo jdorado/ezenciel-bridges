@@ -7,13 +7,13 @@ Small, Docker-friendly "bridge" services used across ezenciel projects.
 OpenAI-compatible HTTP proxy that fulfills chat-completions with Codex or Claude
 CLI. A full model ID selects exactly one CLI. Callers that send no `model` (or
 `model: "auto"`) pick a level, `low`, `medium` or `high` in `reasoning_effort`,
-and the bridge owns the models:
+and the bridge owns the models. Levels are Claude-only, with no Codex fallback:
 
-| Level | Claude (rotates across accounts) | Codex (only if every Claude account is out) |
-| --- | --- | --- |
-| `low` | `claude-sonnet-5-5`, low | `gpt-6.2-sol`, low |
-| `medium` (default) | `claude-sonnet-5-5`, medium | `gpt-6.2-sol`, medium |
-| `high` | `claude-opus-5-5`, high | `gpt-6.2-sol`, high |
+| Level | Claude (rotates across accounts) |
+| --- | --- |
+| `low` | `claude-sonnet-5-5`, low |
+| `medium` (default) | `claude-sonnet-5-5`, medium |
+| `high` | `claude-opus-5-5`, high |
 
 `GET /v1/models` lists the table under `levels`. Other efforts need a named model.
 The response reports the model, provider and effort that served the request.
@@ -93,7 +93,7 @@ than an ordinary application password.
   least-recently-used account. A 429 (limit) or 401/403 (rejected token) before
   any output cools that account for 30 minutes and the request moves to the next
   one; when all are cooling the request gets HTTP 503 `CLAUDE_ACCOUNTS_EXHAUSTED`
-  (a level request then tries its Codex route). The cause is logged by account
+  (level requests have no Codex fallback). The cause is logged by account
   name, never by token or prompt. Cooldown state is in memory.
 - Claude login uses a separate `claude_config` volume mounted at
   `/home/app/.claude` (`CLAUDE_CONFIG_DIR`). Initialize a new volume's ownership
