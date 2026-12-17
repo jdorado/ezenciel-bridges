@@ -10,7 +10,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Codex CLI (Linux).
-ARG CODEX_VERSION=0.170.0
+ARG CODEX_VERSION=0.175.0
 ARG TARGETARCH
 RUN set -eu; \
     ARCH_RAW="${TARGETARCH:-$(uname -m)}"; \
@@ -28,7 +28,7 @@ RUN set -eu; \
     /usr/local/bin/codex --version
 
 # Pinned native Claude CLI, verified against Anthropic's release manifest.
-ARG CLAUDE_VERSION=2.1.322
+ARG CLAUDE_VERSION=2.1.341
 RUN set -eu; \
     case "${TARGETARCH:-$(uname -m)}" in \
       amd64|x86_64) CLAUDE_PLATFORM="linux-x64" ;; \

@@ -18,8 +18,8 @@ and the bridge owns the models. Levels are Claude-only, with no Codex fallback:
 `GET /v1/models` lists the table under `levels`. Other efforts need a named model.
 The response reports the model, provider and effort that served the request.
 
-The image pins Codex and its required code-mode host to `0.170.0` (GPT-6.2 Sol is not offered to older clients), and Claude
-Code to `2.1.322`. The host is installed beside Codex so native tools can run;
+The image pins Codex and its required code-mode host to `0.175.0` (GPT-6.2 Sol is not offered to older clients), and Claude
+Code to `2.1.341`. The host is installed beside Codex so native tools can run;
 installing the CLI executable alone permits text replies but fails tool calls.
 Authenticated clients
 discover the reviewed model IDs, provider and allowed efforts from `GET /v1/models`.
