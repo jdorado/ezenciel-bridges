@@ -17,6 +17,6 @@ to the CLI's native structured-output option.
 
 Proof: contract checks reject invalid model/effort/provider combinations and
 verify both subprocess adapters. Build from the reviewed commit, then send one
-authenticated VM request to GPT-6.1 Sol and one to Claude Sonnet 5.5 at medium.
+authenticated VM request to GPT-6.1 Sol and one to Claude Sonnet 5.6 at medium.
 
 Stop: Claude subscription authorization requires the owner's browser login.
