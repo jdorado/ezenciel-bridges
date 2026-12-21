@@ -52,16 +52,16 @@ _MODELS = {
     "gpt-5.6-sol": ("codex", (*_COMMON_EFFORTS, "ultra")),
     "gpt-5.6-terra": ("codex", (*_COMMON_EFFORTS, "ultra")),
     "gpt-5.6-luna": ("codex", _COMMON_EFFORTS),
-    "claude-sonnet-5-5": ("claude", _COMMON_EFFORTS),
-    "claude-opus-5-5": ("claude", _COMMON_EFFORTS),
+    "claude-sonnet-5-6": ("claude", _COMMON_EFFORTS),
+    "claude-opus-5-6": ("claude", _COMMON_EFFORTS),
 }
 # Callers that send no model (or "auto") pick a level; the bridge owns the models.
 # Routes are tried in order; a route moves on only when every account of its
 # provider is out of quota or rejected. Levels are Claude-only: no Codex fallback.
 _LEVEL_ROUTES = {
-    "low": (("claude-sonnet-5-5", "low"),),
-    "medium": (("claude-sonnet-5-5", "medium"),),
-    "high": (("claude-opus-5-5", "high"),),
+    "low": (("claude-sonnet-5-6", "low"),),
+    "medium": (("claude-sonnet-5-6", "medium"),),
+    "high": (("claude-opus-5-6", "high"),),
 }
 _CLAUDE_LIMIT_STATUSES = frozenset({401, 403, 429})
 _CLAUDE_ACCOUNT_COOLDOWN_SECONDS = 1800

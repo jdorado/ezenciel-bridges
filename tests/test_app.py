@@ -147,13 +147,13 @@ class TestModelContract(unittest.TestCase):
     def test_model_selects_cli_and_default_effort(self):
         self.assertEqual(app._model_options({'model': 'gpt-6.1-sol'}),
                          ('gpt-6.1-sol', 'codex', 'medium'))
-        self.assertEqual(app._model_options({'model': 'claude-sonnet-5-5', 'reasoning_effort': 'high'}),
-                         ('claude-sonnet-5-5', 'claude', 'high'))
+        self.assertEqual(app._model_options({'model': 'claude-sonnet-5-6', 'reasoning_effort': 'high'}),
+                         ('claude-sonnet-5-6', 'claude', 'high'))
 
     def test_invalid_combinations_are_rejected_before_execution(self):
         for payload in (
             {'model': 'unknown'},
-            {'model': 'claude-sonnet-5-5', 'reasoning_effort': 'ultra'},
+            {'model': 'claude-sonnet-5-6', 'reasoning_effort': 'ultra'},
             {'model': 'gpt-6-luna', 'reasoning_effort': 'ultra'},
             {'model': 'gpt-6.1-sol', 'provider': 'claude'},
             {'model': 'gpt-6.1-sol', 'reasoning_effort': 'none'},
@@ -187,10 +187,10 @@ class TestModelContract(unittest.TestCase):
         with patch('app.shutil.which', return_value='/usr/local/bin/claude'), \
              patch('app.subprocess.run', return_value=completed) as run:
             result = app._claude_exec_text(request_id='claude', prompt='private prompt',
-                model='claude-sonnet-5-5', reasoning_effort='medium', schema=schema)
+                model='claude-sonnet-5-6', reasoning_effort='medium', schema=schema)
         self.assertEqual(json.loads(result.text), {'reply': 'ok'})
         cmd = run.call_args.args[0]
-        self.assertEqual(cmd[cmd.index('--model') + 1], 'claude-sonnet-5-5')
+        self.assertEqual(cmd[cmd.index('--model') + 1], 'claude-sonnet-5-6')
         self.assertEqual(cmd[cmd.index('--effort') + 1], 'medium')
         self.assertEqual(cmd[cmd.index('--tools') + 1], '')
         self.assertEqual(json.loads(cmd[cmd.index('--json-schema') + 1]), schema)
@@ -207,7 +207,7 @@ class TestModelContract(unittest.TestCase):
         with patch('app.shutil.which', return_value='/usr/local/bin/claude'), \
              patch('app.subprocess.run', return_value=completed) as run:
             app._cli_reply(request_id='web', prompt='Read a public page',
-                model='claude-sonnet-5-5', provider='claude', reasoning_effort='medium',
+                model='claude-sonnet-5-6', provider='claude', reasoning_effort='medium',
                 schema=None, web_search=True)
         cmd = run.call_args.args[0]
         self.assertEqual(cmd[cmd.index('--tools') + 1], 'WebSearch,WebFetch')
@@ -236,7 +236,7 @@ class TestModelContract(unittest.TestCase):
              patch('app.shutil.which', return_value='/usr/local/bin/claude'), \
              patch('app.subprocess.run', side_effect=run):
             try:
-                result = app._claude_exec_text(request_id='t', prompt='hi', model='claude-sonnet-5-5',
+                result = app._claude_exec_text(request_id='t', prompt='hi', model='claude-sonnet-5-6',
                                                reasoning_effort='medium')
             except app.HTTPException as error:
                 return seen, error
@@ -319,11 +319,11 @@ class TestModelContract(unittest.TestCase):
 
     def test_level_selects_models_and_effort_without_a_model(self):
         self.assertEqual(app._requested_routes({}),
-                         [('claude-sonnet-5-5', 'claude', 'medium')])
+                         [('claude-sonnet-5-6', 'claude', 'medium')])
         self.assertEqual(app._requested_routes({'model': 'auto', 'reasoning_effort': 'low'}),
-                         [('claude-sonnet-5-5', 'claude', 'low')])
+                         [('claude-sonnet-5-6', 'claude', 'low')])
         self.assertEqual(app._requested_routes({'reasoning_effort': 'high'}),
-                         [('claude-opus-5-5', 'claude', 'high')])
+                         [('claude-opus-5-6', 'claude', 'high')])
         self.assertEqual(app._requested_routes({'model': 'gpt-6.1-sol'}), [('gpt-6.1-sol', 'codex', 'medium')])
 
     def test_level_requests_reject_unlisted_levels_and_providers(self):
@@ -342,7 +342,7 @@ class TestModelContract(unittest.TestCase):
              patch('app.subprocess.run', return_value=completed), \
              self.assertRaises(app.HTTPException) as error:
             app._claude_exec_text(request_id='error', prompt='hello',
-                model='claude-sonnet-5-5', reasoning_effort='medium')
+                model='claude-sonnet-5-6', reasoning_effort='medium')
         self.assertNotIn('secret', str(error.exception.detail))
 
     def test_malformed_output_format_is_rejected(self):
